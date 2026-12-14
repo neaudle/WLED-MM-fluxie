@@ -34,7 +34,7 @@ pio run -e esp32c3dev_fluxie
 
 ## Documentation
 
-See the [Fluxie usermod documentation](usermods/fluxie/fluxie.md) for controls, configuration, implementation details, and development guidelines.
+See the [Fluxie usermod documentation](usermods/Fluxie/Fluxie.md) for controls, configuration, implementation details, and development guidelines.
 
 Fluxie-specific code is primarily contained in `usermods/fluxie/`, with build configuration supplied through `platformio_override.ini`.
 
