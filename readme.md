@@ -1,35 +1,53 @@
-<p align="center">
-  <img src="/images/wled_logo_akemi.png">
-  <a href="https://github.com/MoonModules/WLED-MM/releases"><img src="https://img.shields.io/github/release/MoonModules/WLED-MM.svg?style=flat-square"></a>
-  <a href="https://github.com/MoonModules/WLED-MM/blob/mdev/LICENSE"><img src="https://img.shields.io/github/license/MoonModules/wled-mm?color=blue&style=flat-square"></a>
-  <a href="https://wled.discourse.group"><img src="https://img.shields.io/discourse/topics?colorB=blue&label=forum&server=https%3A%2F%2Fwled.discourse.group%2F&style=flat-square"></a>
-  <a href="https://discord.gg/4CQRmfR"><img src="https://img.shields.io/discord/700041398778331156.svg?colorB=blue&label=discord&style=flat-square"></a>
-  <a href="https://mm.kno.wled.ge"><img src="https://img.shields.io/badge/quick_start-wiki-blue.svg?style=flat-square"></a>
-  <a href="https://github.com/Aircoookie/WLED-App"><img src="https://img.shields.io/badge/app-wled-blue.svg?style=flat-square"></a>
+# Fluxie
 
-  </p>
+Fluxie is a side-lit acrylic desk light with an OLED clock, weather display, and rotary encoder interface, built on [WLED-MM](https://github.com/MoonModules/WLED-MM).
 
-# Welcome to WLED MoonModules! ✨
+## Features
 
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/91013628/230378884-5a0f15ee-1aa2-4998-9df7-ade9f32a3d0f.png">
+- Ten individually configurable illuminated panes.
+- Analog clock and local weather forecasts.
+- Rotary encoder navigation with animated menus.
+- Weather-reactive, solid color, and demonstration lighting modes.
+- Perceptual brightness compensation.
+- WLED web interface and network controls.
 
-MoonModules/WLED is a fork of [wled/WLED](https://github.com/wled/WLED) which contains latest merge of v0.14 of WLED with [additional features](https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/).
+## Hardware
 
-This fork is created by members of the [Atuline/WLED](https://github.com/atuline/WLED) team to make development against v0.14 possible while still preserving [Atuline/WLED v0.13.x](https://github.com/atuline/WLED/tree/dev) as a stable and supported version. The Atuline/WLED fork is also called WLED SR (Sound Reactive).
+- ESP32-C3
+- 128×64 SSD1306 OLED
+- PCF8574 I2C input expander
+- Rotary encoder and buttons
+- 40 addressable RGB LEDs
+- Layered acrylic panes
 
-More info here: <a href="https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/">what-is-moonmodules</a>
+## Build
 
-<a href="https://www.paypal.com/donate?business=moonmodules@icloud.com"><img src="https://img.shields.io/badge/send%20me%20a%20small%20gift-paypal-blue.svg" alt="HTML tutorial" style="max-width: 100%;"></a>
-Donations will be used to buy WLED related hardware, software or drinks shared with the contributors of this repo.
+Clone this repository and open it in VS Code with PlatformIO installed.
 
-## License 
-WLED-MM is licensed under the [EUPL-1.2](https://joinup.ec.europa.eu/collection/eupl) or later. 
-The official license text is [available in 23 languages](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+```sh
+git clone https://github.com/neaudle/WLED-MM-fluxie.git
+cd WLED-MM-fluxie
+npm ci
+npm run build
+pio run -e esp32c3dev_fluxie
+```
 
-## Contributing
-We welcome contributions to this project! See [contributing](https://github.com/MoonModules/WLED/blob/mdev/CONTRIBUTING.md) for more information.
-> We would like to have this repository in a polite and friendly atmosphere, so please be kind and respectful to others. For more details, look at [Code of Conduct](https://github.com/MoonModules/WLED/blob/mdev/CODE_OF_CONDUCT.md).
+## Documentation
 
-## *Disclaimer:*   
+See the [Fluxie usermod documentation](usermods/fluxie/fluxie.md) for controls, configuration, implementation details, and development guidelines.
 
-Using this software is the users responsibility as it is not bug free. Therefore contributors of this repo are not liable for anything including but not limited to spontaneous combustion of the entire led strip, the house and the inevitable heat death of the universe
+Fluxie-specific code is primarily contained in `usermods/fluxie/`, with build configuration supplied through `platformio_override.ini`.
+
+## Development
+
+This repository is a dedicated WLED-MM fork for Fluxie. The `fluxie` branch contains active development and periodically incorporates upstream changes.
+
+Contributions, bug reports, and suggestions are welcome. The project favors readable code, simple controls, and practical hardware design.
+
+## Credits and licensing
+
+Fluxie builds upon the work of [WLED](https://github.com/wled/WLED) and [MoonModules WLED-MM](https://github.com/MoonModules/WLED-MM).
+
+Weather data is provided by [Open-Meteo](https://open-meteo.com/).
+
+See the repository's license for licensing terms.
